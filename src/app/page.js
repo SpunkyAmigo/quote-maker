@@ -103,6 +103,48 @@ export default function QuotationApp() {
     }
   };
 
+  // ✅ Export current quotation as JSON file
+  const exportJSON = () => {
+    try {
+      const jsonString = JSON.stringify(form, null, 2);
+      const blob = new Blob([jsonString], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `Quotation_${form.quotationNumber || "draft"}.json`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      console.error(err);
+      alert("Failed to export JSON");
+    }
+  };
+
+  // ✅ Import quotation data from JSON file
+  const importJSON = (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        // Basic validation to ensure expected structure
+        if (!data.items || !Array.isArray(data.items)) {
+          throw new Error("Invalid quotation format");
+        }
+        setForm(data);
+        localStorage.setItem("quotationForm", JSON.stringify(data));
+        alert("Quotation imported successfully!");
+      } catch (err) {
+        console.error(err);
+        alert("Failed to import JSON file. Make sure it's a valid quotation export.");
+      }
+    };
+    reader.readAsText(file);
+  };
 
 
   // ✅ Clear all saved data
@@ -262,7 +304,7 @@ export default function QuotationApp() {
             </div>
 
             {/* Buttons */}
-            <div className="flex gap-4">
+            <div className="flex gap-4 flex-wrap">
               <button
                 type="button"
                 onClick={generatePDF}
@@ -270,6 +312,25 @@ export default function QuotationApp() {
               >
                 Download PDF
               </button>
+
+              <button
+                type="button"
+                onClick={exportJSON}
+                className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
+              >
+                Export JSON
+              </button>
+
+              <label className="bg-yellow-500 text-white px-6 py-2 rounded hover:bg-yellow-600 cursor-pointer">
+                Import JSON
+                <input
+                  type="file"
+                  accept="application/json"
+                  onChange={importJSON}
+                  className="hidden"
+                />
+              </label>
+
               <button
                 type="button"
                 onClick={clearData}
