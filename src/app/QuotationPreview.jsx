@@ -1,7 +1,10 @@
 "use client";
 
 export default function QuotationPreview({ form }) {
-  const totalAmount = form.items.reduce((acc, item) => acc + Number(item.price || 0), 0);
+  const totalAmount = form.items.reduce(
+    (acc, item) => acc + Number(item.price || 0),
+    0
+  );
 
   return (
     <div id="quotation-preview" className="bg-white p-8">
@@ -10,17 +13,32 @@ export default function QuotationPreview({ form }) {
       </h2>
 
       <div className="flex justify-between mb-4 text-sm">
-        <div>
-          <p><b>Issue Date:</b> {form.issueDate}</p>
-          <p><b>Due Date:</b> {form.dueDate}</p>
+        <div className="flex gap-3">
+          <div className="font-bold text-gray-700">
+            <div>Client:</div>
+            <div>Country:</div>
+          </div>
+          <div>
+            <div>{form.clientName || "—"}</div>
+            <div>{form.clientCountry || "—"}</div>
+          </div>
         </div>
-        <div className="text-right">
-          <p><b>Client:</b> {form.clientName || "—"}</p>
-          <p><b>Country:</b> {form.clientCountry || "—"}</p>
+
+        <div className="flex gap-3">
+          <div className="font-bold text-gray-700">
+            <div>Issue Date:</div>
+            <div>Expiration Date:</div>
+          </div>
+          <div>
+            <div>{form.issueDate || "—"}</div>
+            <div>{form.dueDate || "—"}</div>
+          </div>
         </div>
       </div>
 
-      <h3 className="text-lg font-semibold mt-4 mb-2">{form.title || "Project Title"}</h3>
+      <h3 className="text-lg font-semibold mt-4 mb-2">
+        {form.title || "Project Title"}
+      </h3>
       <p className="text-sm mb-4">Deadline: {form.deadlineDays || 0} days</p>
 
       <table className="w-full text-sm border-b border-black table-fixed">
@@ -34,9 +52,15 @@ export default function QuotationPreview({ form }) {
         <tbody>
           {form.items.map((item, index) => (
             <tr key={index} className="border-b border-black">
-              <td className="py-2 pl-2 w-[25%] align-middle font-medium">{item.title || "—"}</td>
-              <td className="py-2 pl-2 w-[60%] align-middle text-justify">{item.description || "—"}</td>
-              <td className="py-2 pl-0 w-[15%] align-middle font-semibold text-center">{item.price || 0} USD</td>
+              <td className="py-2 pl-2 w-[25%] align-middle font-medium">
+                {item.title || "—"}
+              </td>
+              <td className="py-2 pl-2 w-[60%] align-middle text-justify">
+                {item.description || "—"}
+              </td>
+              <td className="py-2 pl-0 w-[15%] align-middle font-semibold text-center">
+                {item.price || 0} USD
+              </td>
             </tr>
           ))}
         </tbody>
