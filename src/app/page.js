@@ -266,23 +266,24 @@ export default function QuotationApp() {
                       placeholder="Title"
                       value={item.title}
                       onChange={(e) => handleItemChange(index, "title", e.target.value)}
-                      className="border p-2 rounded"
-                    />
-                    <input
-                      type="text"
-                      placeholder="Description"
-                      value={item.description}
-                      onChange={(e) => handleItemChange(index, "description", e.target.value)}
-                      className="border p-2 rounded"
+                      className="border p-2 rounded col-span-2"
                     />
                     <input
                       type="number"
                       placeholder="Price"
                       value={item.price}
                       onChange={(e) => handleItemChange(index, "price", e.target.value)}
-                      className="border p-2 rounded"
+                      className="border p-2 rounded col-span-1"
                     />
                   </div>
+                  <textarea
+                    placeholder="Description"
+                    value={item.description}
+                    onChange={(e) => handleItemChange(index, "description", e.target.value)}
+                    className="border p-2 rounded w-full"
+                    style={{ height: "auto" }}
+                    rows={Math.max(3, item.description.split("\n").length)}
+                  />
                   {form.items.length > 1 && (
                     <button
                       type="button"
