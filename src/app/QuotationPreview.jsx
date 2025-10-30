@@ -6,6 +6,14 @@ export default function QuotationPreview({ form }) {
     0
   );
 
+  // Helper to format date as dd/MM/yyyy
+  const formatDate = (dateStr) => {
+    if (!dateStr) return "—";
+    const date = new Date(dateStr);
+    if (isNaN(date)) return "—";
+    return date.toLocaleDateString("en-GB");
+  };
+
   return (
     <div id="quotation-preview" className="bg-white p-8">
       <h2 className="text-2xl font-bold text-center mb-4">
@@ -30,8 +38,8 @@ export default function QuotationPreview({ form }) {
             <div>Expiration Date:</div>
           </div>
           <div>
-            <div>{form.issueDate || "—"}</div>
-            <div>{form.dueDate || "—"}</div>
+            <div>{formatDate(form.issueDate)}</div>
+            <div>{formatDate(form.dueDate)}</div>
           </div>
         </div>
       </div>
