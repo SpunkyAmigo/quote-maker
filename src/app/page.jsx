@@ -42,7 +42,8 @@ export default function QuotationApp() {
   }, [form]);
 
   // ✅ Handlers
-  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleChange = (e) =>
+    setForm({ ...form, [e.target.name]: e.target.value });
 
   const handleItemChange = (index, field, value) => {
     const newItems = [...form.items];
@@ -66,7 +67,9 @@ export default function QuotationApp() {
   const generatePDF = async () => {
     try {
       // Render React component to static HTML
-      const html = ReactDOMServer.renderToStaticMarkup(<QuotationPreview form={form} />);
+      const html = ReactDOMServer.renderToStaticMarkup(
+        <QuotationPreview form={form} />
+      );
       const fullHtml = `
   <html>
     <head>
@@ -140,12 +143,13 @@ export default function QuotationApp() {
         alert("Quotation imported successfully!");
       } catch (err) {
         console.error(err);
-        alert("Failed to import JSON file. Make sure it's a valid quotation export.");
+        alert(
+          "Failed to import JSON file. Make sure it's a valid quotation export."
+        );
       }
     };
     reader.readAsText(file);
   };
-
 
   // ✅ Clear all saved data
   const clearData = () => {
@@ -174,7 +178,9 @@ export default function QuotationApp() {
             {/* Basic Info */}
             <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium">Quotation Number</label>
+                <label className="block text-sm font-medium">
+                  Quotation Number
+                </label>
                 <input
                   name="quotationNumber"
                   type="text"
@@ -232,7 +238,9 @@ export default function QuotationApp() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-medium">Client Country</label>
+                <label className="block text-sm font-medium">
+                  Client Country
+                </label>
                 <input
                   name="clientCountry"
                   type="text"
@@ -245,7 +253,9 @@ export default function QuotationApp() {
 
             {/* Deadline */}
             <div>
-              <label className="block text-sm font-medium">Deadline (days)</label>
+              <label className="block text-sm font-medium">
+                Deadline (days)
+              </label>
               <input
                 name="deadlineDays"
                 type="number"
@@ -259,27 +269,36 @@ export default function QuotationApp() {
             <div>
               <label className="block text-lg font-semibold mb-2">Items</label>
               {form.items.map((item, index) => (
-                <div key={index} className="border p-4 mb-2 rounded-lg bg-gray-50">
+                <div
+                  key={index}
+                  className="border p-4 mb-2 rounded-lg bg-gray-50"
+                >
                   <div className="grid grid-cols-3 gap-4 mb-2">
                     <input
                       type="text"
                       placeholder="Title"
                       value={item.title}
-                      onChange={(e) => handleItemChange(index, "title", e.target.value)}
+                      onChange={(e) =>
+                        handleItemChange(index, "title", e.target.value)
+                      }
                       className="border p-2 rounded col-span-2"
                     />
                     <input
                       type="number"
                       placeholder="Price"
                       value={item.price}
-                      onChange={(e) => handleItemChange(index, "price", e.target.value)}
+                      onChange={(e) =>
+                        handleItemChange(index, "price", e.target.value)
+                      }
                       className="border p-2 rounded col-span-1"
                     />
                   </div>
                   <textarea
                     placeholder="Description"
                     value={item.description}
-                    onChange={(e) => handleItemChange(index, "description", e.target.value)}
+                    onChange={(e) =>
+                      handleItemChange(index, "description", e.target.value)
+                    }
                     className="border p-2 rounded w-full"
                     style={{ height: "auto" }}
                     rows={Math.max(3, item.description.split("\n").length)}
@@ -305,25 +324,67 @@ export default function QuotationApp() {
             </div>
 
             {/* Buttons */}
-            <div className="flex gap-4 flex-wrap">
+            <div className="flex gap-3 flex-wrap">
+              {/* Download PDF Button */}
               <button
                 type="button"
                 onClick={generatePDF}
-                className="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700"
+                className="group flex items-center gap-2 bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 hover:border-emerald-300 active:ring-2 active:ring-emerald-300/50 px-5 py-2.5 rounded-lg transition-all duration-200 hover:shadow-sm cursor-pointer"
               >
-                Download PDF
+                <svg
+                  className="w-4 h-4 opacity-70 group-hover:opacity-100"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v12a2 2 0 01-2 2z"
+                  />
+                </svg>
+                <span className="font-medium">Download PDF</span>
               </button>
 
+              {/* Export JSON Button */}
               <button
                 type="button"
                 onClick={exportJSON}
-                className="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
+                className="group flex items-center gap-2 bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 hover:border-sky-300 active:ring-2 active:ring-sky-300/50 px-5 py-2.5 rounded-lg transition-all duration-200 hover:shadow-sm cursor-pointer"
               >
-                Export JSON
+                <svg
+                  className="w-4 h-4 opacity-70 group-hover:opacity-100"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+                  />
+                </svg>
+                <span className="font-medium">Export JSON</span>
               </button>
 
-              <label className="bg-yellow-500 text-white px-6 py-2 rounded hover:bg-yellow-600 cursor-pointer">
-                Import JSON
+              {/* Import JSON Button */}
+              <label className="group flex items-center gap-2 bg-amber-50 text-amber-700 border border-amber-200 hover:bg-amber-100 hover:border-amber-300 active:ring-2 active:ring-amber-300/50 px-5 py-2.5 rounded-lg transition-all duration-200 hover:shadow-sm cursor-pointer">
+                <svg
+                  className="w-4 h-4 opacity-70 group-hover:opacity-100"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"
+                  />
+                </svg>
+                <span className="font-medium">Import JSON</span>
                 <input
                   type="file"
                   accept="application/json"
@@ -332,12 +393,26 @@ export default function QuotationApp() {
                 />
               </label>
 
+              {/* Clear Data Button */}
               <button
                 type="button"
                 onClick={clearData}
-                className="bg-red-500 text-white px-6 py-2 rounded hover:bg-red-600"
+                className="group flex items-center gap-2 bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 hover:border-rose-300 active:ring-2 active:ring-rose-300/50 px-5 py-2.5 rounded-lg transition-all duration-200 hover:shadow-sm cursor-pointer"
               >
-                Clear Saved Data
+                <svg
+                  className="w-4 h-4 opacity-70 group-hover:opacity-100"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+                  />
+                </svg>
+                <span className="font-medium">Clear Data</span>
               </button>
             </div>
           </form>
