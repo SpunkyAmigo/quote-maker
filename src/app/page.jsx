@@ -172,7 +172,21 @@ export default function QuotationApp() {
       <div className="max-w-7xl mx-auto grid grid-cols-2 gap-8">
         {/* LEFT SIDE — FORM */}
         <div className="bg-white p-8 shadow">
-          <h1 className="text-2xl font-bold mb-6">Create Quotation</h1>
+          <div className="mb-6">
+            <h1 className="text-2xl font-bold">Quotation Maker</h1>
+            <p className="text-sm text-gray-600">
+              View the source on{" "}
+              <a
+                href="https://github.com/SpunkyAmigo/unicode-editor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:no-underline"
+              >
+                GitHub
+              </a>
+              .
+            </p>
+          </div>
 
           <form onSubmit={(e) => e.preventDefault()} className="space-y-6">
             {/* Basic Info */}
